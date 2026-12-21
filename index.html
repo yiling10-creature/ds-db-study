@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>期末通关实验室 · 数据结构 &amp; 数据库原理 互动助学站</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-light">
+  <!-- 顶部阅读进度条 -->
+  <div class="scroll-progress"><div id="scrollProgressFill"></div></div>
+
+  <!-- 撒花粒子层 -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- 成就 Toast 弹窗 -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="icon-btn mobile-only" title="展开目录">☰</button>
+      <div class="brand" id="brandHome" title="返回学习总览大厅">
+        <div class="brand-logo">研</div>
+        <div>
+          <div class="brand-title">数据结构 &amp; 数据库 · 助学工坊</div>
+          <div class="brand-sub">河师大期末冲刺 × 28考研 408 / F67 同步打底</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" id="modeTabs">
+      <button class="tab-btn active" data-mode="home">🏠 总览大厅</button>
+      <button class="tab-btn" data-mode="ds">📘 数据结构</button>
+      <button class="tab-btn" data-mode="db">🗄️ 数据库原理</button>
+      <button class="tab-btn" data-mode="lab">⚡ 6大动画实验室</button>
+      <button class="tab-btn" data-mode="cards">🃏 3D速背翻卡</button>
+      <button class="tab-btn" data-mode="quiz">🏆 闯关测验</button>
+      <button class="tab-btn" data-mode="written">✍️ 大题实战</button>
+      <button class="tab-btn" data-mode="wrong">📌 错题本 <span id="wrongBadge" class="pill">0</span></button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="xp-chip" id="xpChip" title="学习知识点、做题、翻卡都能涨经验升级！">
+        <span class="xp-lv" id="xpLv">Lv.1</span>
+        <span class="xp-val" id="xpVal">0 XP</span>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="全站搜：KMP / AVL / 范式 / 幻读..." />
+      </div>
+      <button id="fontToggle" class="icon-btn" title="切换字号（标准/大字）">A+</button>
+      <button id="focusToggle" class="icon-btn" title="沉浸专注模式（隐藏侧边栏）">⛶</button>
+      <button id="themeToggle" class="icon-btn" title="切换主题：晨光 / 羊皮纸 / 深海暗黑">☀️</button>
+    </div>
+  </header>
+
+  <div class="layout" id="appLayout">
+    <aside class="sidebar" id="sidebar">
+      <div class="profile-mini">
+        <div class="profile-row">
+          <div>
+            <div class="profile-rank" id="rankTitle">数据结构萌新</div>
+            <div class="profile-sub" id="xpNextSub">距离下一级还差 100 XP</div>
+          </div>
+          <div class="countdown-pill" id="countdownBtn" title="点击自定义你的期末考试日期">
+            <span id="countdownText">距期末 18 天</span>
+          </div>
+        </div>
+        <div class="progress-track" style="margin-top:8px">
+          <div id="xpBar" class="progress-fill xp-grad" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>全站掌握度</span>
+          <strong id="progressPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div id="progressSub" class="progress-sub">已掌握 0 / 0 个核心小节</div>
+      </div>
+
+      <div id="tocContainer" class="toc"></div>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <!-- 动态渲染区域 -->
+    </main>
+  </div>
+
+  <!-- 图片全屏放大灯箱 -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-inner">
+      <button id="lightboxClose" class="lightbox-close" title="关闭 (ESC)">✕</button>
+      <img id="lightboxImg" src="" alt="放大配图" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="data_ds.js"></script>
+  <script src="data_db.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
